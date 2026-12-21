@@ -1,0 +1,33 @@
+# Optional local preview profile (MySQL-mode H2) when local MySQL password is not yet placed in .env.
+# Production/standard runs use application.yml with MySQL 8 + Flyway migrations.
+spring:
+  datasource:
+    url: jdbc:h2:mem:punnyai_demo;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database-platform: org.hibernate.dialect.H2Dialect
+  flyway:
+    enabled: false
+
+app:
+  env: demo-preview
+  seed-demo-data: true
+  jwt:
+    secret: demo-preview-only-local-secret-change-in-env-at-least-64-chars-long-0123456789
+  demo:
+    admin-email: admin@demo.punnyai.local
+    admin-password: ${DEMO_ADMIN_PASSWORD:DemoAdmin!2026}
+    staff-email: staff@demo.punnyai.local
+    staff-password: ${DEMO_STAFF_PASSWORD:DemoStaff!2026}
+    customer-email: customer@demo.punnyai.local
+    customer-password: ${DEMO_CUSTOMER_PASSWORD:DemoCust!2026}
+    wholesale-email: wholesale@demo.punnyai.local
+    wholesale-password: ${DEMO_WHOLESALE_PASSWORD:DemoWhole!2026}
+  razorpay:
+    mode: simulated
+  shiprocket:
+    mode: simulated

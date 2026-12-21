@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF6EE;
+    color: #1E1E1E;
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .gold-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, #C9A45C 50%, transparent 100%);
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-gold px-6 py-3 text-sm font-semibold tracking-wider uppercase text-emerald-dark transition-all duration-300 hover:bg-gold-light hover:shadow-goldGlow focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-emerald-dark disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-emerald {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-emerald-deep px-6 py-3 text-sm font-semibold tracking-wider uppercase text-ivory transition-all duration-300 hover:bg-emerald-soft focus:outline-none focus:ring-2 focus:ring-emerald-deep focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-outline-ivory {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm border border-gold/60 bg-transparent px-6 py-3 text-sm font-semibold tracking-wider uppercase text-ivory transition-all duration-300 hover:border-gold hover:bg-gold/10 focus:outline-none focus:ring-2 focus:ring-gold;
+  }
+
+  .btn-outline-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm border border-emerald-deep/30 bg-transparent px-5 py-2.5 text-sm font-semibold tracking-wider uppercase text-emerald-deep transition-all duration-300 hover:border-emerald-deep hover:bg-emerald-deep hover:text-ivory;
+  }
+
+  .card-luxury {
+    @apply bg-white border border-silver/60 rounded-sm shadow-card transition-all duration-300;
+  }
+
+  .input-luxury {
+    @apply w-full rounded-sm border border-silver bg-white px-3.5 py-2.5 text-sm text-charcoal placeholder:text-charcoal-muted/70 focus:border-emerald-deep focus:outline-none focus:ring-1 focus:ring-emerald-deep;
+  }
+
+  .badge-demo {
+    @apply inline-flex items-center rounded-sm bg-maroon px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-ivory;
+  }
+
+  .badge-simulated {
+    @apply inline-flex items-center rounded-sm bg-amber-100 border border-amber-400 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-amber-900;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #EFE9DE 25%, #F8F4EC 50%, #EFE9DE 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

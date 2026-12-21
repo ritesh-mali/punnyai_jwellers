@@ -1,0 +1,106 @@
+spring:
+  application:
+    name: punnyai-jewelers-backend
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:punnyai_jewelers}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata&characterEncoding=UTF-8
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 15
+      minimum-idle: 2
+      connection-timeout: 15000
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          time_zone: Asia/Kolkata
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+  servlet:
+    multipart:
+      max-file-size: ${MAX_UPLOAD_MB:25}MB
+      max-request-size: ${MAX_UPLOAD_MB:25}MB
+  jackson:
+    time-zone: Asia/Kolkata
+    serialization:
+      write-dates-as-timestamps: false
+  mail:
+    host: ${SMTP_HOST:}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: always
+    include-binding-errors: always
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  env: ${APP_ENV:development}
+  base-url: ${APP_BASE_URL:http://localhost:8080}
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+  cors-allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  upload-dir: ${UPLOAD_DIR:../uploads}
+  seed-demo-data: ${SEED_DEMO_DATA:true}
+  jwt:
+    secret: ${JWT_SECRET:dev-only-insecure-fallback-please-set-JWT_SECRET-in-env-at-least-64-chars-long-0123456789}
+    access-exp-minutes: ${JWT_ACCESS_EXP_MINUTES:60}
+    refresh-exp-days: ${JWT_REFRESH_EXP_DAYS:7}
+  demo:
+    admin-email: ${DEMO_ADMIN_EMAIL:admin@demo.punnyai.local}
+    admin-password: ${DEMO_ADMIN_PASSWORD:}
+    staff-email: ${DEMO_STAFF_EMAIL:staff@demo.punnyai.local}
+    staff-password: ${DEMO_STAFF_PASSWORD:}
+    customer-email: ${DEMO_CUSTOMER_EMAIL:customer@demo.punnyai.local}
+    customer-password: ${DEMO_CUSTOMER_PASSWORD:}
+    wholesale-email: ${DEMO_WHOLESALE_EMAIL:wholesale@demo.punnyai.local}
+    wholesale-password: ${DEMO_WHOLESALE_PASSWORD:}
+  razorpay:
+    mode: ${RAZORPAY_MODE:simulated}
+    key-id: ${RAZORPAY_KEY_ID:}
+    key-secret: ${RAZORPAY_KEY_SECRET:}
+    webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
+  shiprocket:
+    mode: ${SHIPROCKET_MODE:simulated}
+    email: ${SHIPROCKET_EMAIL:}
+    password: ${SHIPROCKET_PASSWORD:}
+    pickup-location: ${SHIPROCKET_PICKUP_LOCATION:Primary}
+    webhook-token: ${SHIPROCKET_WEBHOOK_TOKEN:}
+  cloudinary:
+    cloud-name: ${CLOUDINARY_CLOUD_NAME:}
+    api-key: ${CLOUDINARY_API_KEY:}
+    api-secret: ${CLOUDINARY_API_SECRET:}
+  smtp:
+    from-email: ${SMTP_FROM_EMAIL:no-reply@punnyai.local}
+    from-name: ${SMTP_FROM_NAME:PUNNYAI JEWELERS}
+  whatsapp:
+    api-version: ${WHATSAPP_API_VERSION:v21.0}
+    phone-number-id: ${WHATSAPP_PHONE_NUMBER_ID:}
+    access-token: ${WHATSAPP_ACCESS_TOKEN:}
+  reservation-minutes: ${STOCK_RESERVATION_MINUTES:20}
